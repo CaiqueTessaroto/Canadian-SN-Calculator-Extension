@@ -45,19 +45,19 @@ loadSelection();
 function decodeManufacturingDate(serialNumber, format) {
   switch (format) {
     case "sn1":
-      return null;
+      return decodeSn1Date(serialNumber);
 
     case "sn2":
-      return null;
+      return decodeSn2Date(serialNumber);
 
     case "sn3":
-      return null;
+      return decodeSn3Date(serialNumber);
 
     case "sn4":
-      return null;
+      return decodeSn4Date(serialNumber);
 
     case "sn5":
-      return null;
+      return decodeSn5Date(serialNumber);
 
     default:
       return null;
@@ -88,8 +88,8 @@ document.getElementById("searchBtn").addEventListener("click", () => {
 
   if (!manufacturingDate) {
     showResult(
-      "Lógica ainda não implementada",
-      "O formato foi selecionado e o case correspondente está pronto para receber sua regra de decodificação."
+      "Data não identificada",
+      "Não foi possível identificar a data de fabricação. Verifique se o número de série foi digitado corretamente e se o formato selecionado corresponde ao equipamento."
     );
     return;
   }

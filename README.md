@@ -10,4 +10,4 @@ Extensão independente para Chrome e navegadores baseados em Chromium (Manifest 
 5. Selecione a pasta `Canadian-SN-Calculator-Extension`.
 
 ## Observação
-Projeto independente, sem vínculo oficial com a Canadian Solar. A extensão não contém regras de decodificação nem consulta servidores externos nesta versão inicial.
+Projeto independente, sem vínculo oficial com a Canadian Solar. A extensão não contém regras de decodificação.
