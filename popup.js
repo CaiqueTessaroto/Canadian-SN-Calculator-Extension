@@ -1,10 +1,10 @@
 
 const examples = {
   sn1: "00262425190075J087",
-  sn2: "102205022B210008",
-  sn3: "154832218260236 & 1141E025729F075",
-  sn4: "A5B821200281J000",
-  sn5: "00185922330082J0"
+  sn2: "154832218260236 & 1141E025729F075",
+  sn3: "A5B821200281J000",
+  sn4: "00185922330082J0",
+  sn5: "102205022B210008"
 };
 
 const typeSelect = document.getElementById("snType");
@@ -13,6 +13,7 @@ const hint = document.getElementById("formatHint");
 const result = document.getElementById("result");
 const resultValue = result.querySelector(".result-value");
 const resultNote = result.querySelector(".result-note");
+const resultSN = document.getElementById("resultSN");
 
 const searchBtn = document.getElementById("searchBtn");
 
@@ -40,9 +41,9 @@ async function loadSelection() {
     typeSelect.value = saved.snType;
   }
 
-  if (saved.serialNumber) {
-    serialInput.value = saved.serialNumber;
-  }
+  //if (saved.serialNumber) {
+  //  serialInput.value = saved.serialNumber;
+  //}
 
   updateExample();
 
@@ -51,7 +52,8 @@ async function loadSelection() {
     showResult(
       saved.lastResult,
       saved.lastNote || "",
-      saved.lastError || false
+      saved.lastError || false,
+      saved.serialNumber || ""
     );
   }
 }
@@ -93,16 +95,18 @@ function decodeManufacturingDate(serialNumber, format) {
 }
 
 // Exibe e salva o resultado
-async function showResult(value, note, isError = false) {
+async function showResult(value, note, isError = false, sn = "") {
   result.classList.toggle("error", isError);
 
   resultValue.textContent = value;
   resultNote.textContent = note;
+  resultSN.textContent = sn ? `SN: ${sn}` : "";
 
   await saveData({
     lastResult: value,
     lastNote: note,
-    lastError: isError
+    lastError: isError,
+    lastSN: sn
   });
 }
 
@@ -142,7 +146,9 @@ searchBtn.addEventListener("click", async () => {
 
   await showResult(
     manufacturingDate,
-    "Data de fabricação identificada com sucesso."
+    "Data de fabricação identificada com sucesso.",
+    false,
+    sn
   );
 });
 
