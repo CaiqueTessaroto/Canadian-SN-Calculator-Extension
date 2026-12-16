@@ -1,0 +1,272 @@
+
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CSI Tools • Guia de leitura dos SNs</title>
+
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="instrucoes.css">
+
+  <script src="theme.js"></script>
+</head>
+
+<body>
+  <main class="app guide-app">
+
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </div>
+
+        <div>
+          <div class="brand-name">CSI <b>TOOLS</b></div>
+          <div class="brand-caption">GUIA DE CONSULTA</div>
+          <div class="brand-caption">Leitura dos números de série</div>
+        </div>
+      </div>
+
+      <div class="guide-actions">
+        <button
+          id="themeToggle"
+          class="theme-toggle"
+          type="button"
+          aria-label="Alternar tema"
+          title="Alternar tema"
+        >
+          <svg class="sun" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42 1.42" />
+          </svg>
+
+          <svg class="moon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.6 8.6 0 1 0 20.5 14.2Z" />
+          </svg>
+        </button>
+
+        <a
+          class="back-link"
+          href="popup.html"
+          title="Voltar à calculadora"
+          aria-label="Voltar à calculadora"
+        >←</a>
+      </div>
+    </header>
+
+    <section class="guide-intro">
+      <div class="eyebrow">
+        <span class="pulse"></span> DOCUMENTAÇÃO
+      </div>
+
+      <h1>Como ler cada SN</h1>
+
+      <p>
+        Entenda quais caracteres do número de série são utilizados para identificar a data de fabricação.
+      </p>
+    </section>
+
+    <!-- FORMATO 01 -->
+    <section class="guide-card">
+      <div class="guide-card-head">
+        <span class="format-tag">FORMATO 01</span>
+        <h2>CSI Smart Energy</h2>
+        <p class="sample">
+          Exemplo: <code>00262425190075J087</code>
+        </p>
+      </div>
+
+      <p>
+        A data é identificada pelos <strong>4 caracteres após os 6 primeiros dígitos</strong>.
+      </p>
+
+      <div class="serial">
+        <span>002624</span><mark>2519</mark><span>0075J087</span>
+      </div>
+
+      <div class="decode-line">
+        <span>25</span><small>Ano</small>
+        <span>19</span><small>Semana</small>
+      </div>
+
+      <p class="guide-note">
+        Leitura: <strong>YYWW</strong> — ano com dois dígitos + semana do ano com dois dígitos.
+      </p>
+    </section>
+
+    <!-- FORMATO 02 -->
+    <section class="guide-card">
+      <div class="guide-card-head">
+        <span class="format-tag">FORMATO 02</span>
+        <h2>Ginglong</h2>
+        <p class="sample">
+          Modelos identificados por SN iniciados em <code>15</code> e <code>11</code>.
+        </p>
+      </div>
+
+      <p>
+        A data é identificada pelos <strong>5 caracteres após os 6 primeiros dígitos</strong>.
+      </p>
+
+      <div class="serial">
+        <span>154832</span><mark>21826</mark><span>0236</span>
+      </div>
+
+      <div class="decode-line">
+        <span>21</span><small>Ano</small>
+        <span>8</span><small>Mês (agosto)</small>
+        <span>26</span><small>Dia</small>
+      </div>
+
+      <p class="guide-note">
+        Leitura: <strong>YY/M/DD</strong> — ano + mês + dia. O mês pode ser representado por um número ou uma letra.
+      </p>
+    </section>
+
+    <!-- FORMATO 03 -->
+    <section class="guide-card">
+      <div class="guide-card-head">
+        <span class="format-tag">FORMATO 03</span>
+        <h2>CSI – Formato 03</h2>
+        <p class="sample">
+          Exemplo: <code>A5B821200281J000</code>
+        </p>
+      </div>
+
+      <p>
+        A data está nos <strong>4 caracteres das posições 5 a 8</strong>.
+      </p>
+
+      <div class="serial">
+        <span>A5B8</span><mark>2120</mark><span>0281J000</span>
+      </div>
+
+      <div class="decode-line">
+        <span>21</span><small>Ano</small>
+        <span>20</span><small>Semana</small>
+      </div>
+
+      <p class="guide-note">
+        Leitura: <strong>YYWW</strong> — ano com dois dígitos + semana do ano com dois dígitos.
+      </p>
+    </section>
+
+    <!-- FORMATO 04 -->
+    <section class="guide-card">
+      <div class="guide-card-head">
+        <span class="format-tag">FORMATO 04</span>
+        <h2>CSI – Formato 04</h2>
+        <p class="sample">
+          Exemplo: <code>00185922330082J0</code>
+        </p>
+      </div>
+
+      <p>
+        A data é identificada pelos <strong>4 caracteres após os 6 primeiros dígitos</strong>.
+      </p>
+
+      <div class="serial">
+        <span>001859</span><mark>2233</mark><span>0082J0</span>
+      </div>
+
+      <div class="decode-line">
+        <span>22</span><small>Ano</small>
+        <span>33</span><small>Semana</small>
+      </div>
+
+      <p class="guide-note">
+        Leitura: <strong>YYWW</strong> — ano com dois dígitos + semana do ano com dois dígitos.
+      </p>
+    </section>
+
+    <!-- FORMATO 05 -->
+    <section class="guide-card">
+      <div class="guide-card-head">
+        <span class="format-tag">FORMATO 05</span>
+        <h2>GSI – Formato 05</h2>
+        <p class="sample">
+          Exemplo: <code>102205022B210008</code>
+        </p>
+      </div>
+
+      <p>
+        A data está nos <strong>5 caracteres após os 7 primeiros dígitos</strong>.
+      </p>
+
+      <div class="serial">
+        <span>1022050</span><mark>22B21</mark><span>0008</span>
+      </div>
+
+      <div class="decode-line">
+        <span>22</span><small>Ano</small>
+        <span>B</span><small>Mês (novembro)</small>
+        <span>21</span><small>Dia</small>
+      </div>
+
+      <p class="guide-note">
+        Leitura: <strong>YY/M/DD</strong> — ano + mês + dia.
+      </p>
+    </section>
+
+    <!-- TABELA DE MESES -->
+    <section class="guide-card month-card">
+      <span class="format-tag">TABELA DE REFERÊNCIA</span>
+
+      <h2>Conversão dos meses</h2>
+
+      <p>
+        Nos formatos que utilizam ano/mês/dia, os meses de outubro a dezembro são representados por letras.
+      </p>
+
+      <div class="month-grid">
+        <div><b>1 a 9</b><span>Janeiro a setembro</span></div>
+        <div><b>A</b><span>Outubro</span></div>
+        <div><b>B</b><span>Novembro</span></div>
+        <div><b>C</b><span>Dezembro</span></div>
+      </div>
+    </section>
+
+    <!-- OBSERVAÇÕES -->
+    <section class="guide-card note-card">
+      <h2>Importante</h2>
+
+      <ul>
+        <li>
+          <strong>YY</strong> representa o ano. Por exemplo, 25 corresponde a 2025.
+        </li>
+
+        <li>
+          <strong>WW</strong> representa a semana do ano. A conversão considera a semana ISO, iniciada na segunda-feira.
+        </li>
+
+        <li>
+          Nos formatos <strong>YY/M/DD</strong>, o dia deve corresponder a uma data válida do calendário.
+        </li>
+
+        <li>
+          A posição dos caracteres varia conforme o formato do SN. Selecione o formato correto na calculadora antes de consultar.
+        </li>
+      </ul>
+    </section>
+
+    <a class="back-button" href="popup.html">
+      ← Voltar à calculadora
+    </a>
+
+    <footer class="guide-footer">
+      <div class="footer-line"></div>
+
+      <div class="signature">
+        Desenvolvido por <strong>Caique Tessaroto</strong>
+      </div>
+
+      <div class="footer-meta">
+        Ferramenta pessoal de apoio técnico • CSI Tools
+      </div>
+    </footer>
+
+  </main>
+</body>
+</html>

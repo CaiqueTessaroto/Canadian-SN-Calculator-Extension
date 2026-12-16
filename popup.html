@@ -8,45 +8,57 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>CSI • Consulta de fabricação</title>
   <link rel="stylesheet" href="styles.css">
+  <script src="theme.js"></script>
 </head>
 
 <body>
   <main class="app">
     <header class="topbar">
       <div class="brand">
-        <div class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></div>
+        <div class="brand-mark" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </div>
         <div>
           <div class="brand-name">CSI <b>TOOLS</b></div>
           <div class="brand-caption">FERRAMENTA DE CONSULTA</div>
           <div class="brand-caption">Data de fabricação</div>
-          <!--FERRAMENTA DE APOIO TÉCNICO-->
         </div>
       </div>
-      <button id="themeToggle" class="theme-toggle" type="button" aria-label="Alternar tema" title="Alternar tema">
+
+      <a
+        href="instrucoes.html"
+        title="Como ler cada tipo de SN"
+        aria-label="Como ler cada tipo de SN"
+        style="width:36px;height:36px;display:grid;place-items:center;border:1px solid var(--line);background:var(--surface);border-radius:11px;color:var(--text);text-decoration:none;font-size:16px;font-weight:700;margin-left:auto;margin-right:8px;"
+      >?</a>
+
+      <button
+        id="themeToggle"
+        class="theme-toggle"
+        type="button"
+        aria-label="Alternar tema"
+        title="Alternar tema"
+      >
         <svg class="sun" viewBox="0 0 24 24" aria-hidden="true">
           <circle cx="12" cy="12" r="4" />
-          <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" />
+          <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42 1.42" />
         </svg>
+
         <svg class="moon" viewBox="0 0 24 24" aria-hidden="true">
           <path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.6 8.6 0 1 0 20.5 14.2Z" />
         </svg>
       </button>
     </header>
 
-    <p> </p>
-    <!--
-    <section class="intro">
-      <div class="eyebrow"><span class="pulse"></span> FERRAMENTA DE CONSULTA</div>
-      <h1>Data de fabricação</h1>
-      <p>Identifique o formato do número de série e consulte a data de fabricação do equipamento.</p>
-    </section>
-    -->
+    <p></p>
+
     <section class="panel">
       <label for="snType">Formato do número de série</label>
+
       <div class="select-wrap">
         <select id="snType">
           <option value="sn1">CSI Smart Energy — 00262425190075J087</option>
-          <option value="sn2">Ginglong   — iniciados em 15 & 11</option>
+          <option value="sn2">Ginglong — iniciados em 15 & 11</option>
           <option value="sn3">CSI Formato 03 — A5B821200281J000</option>
           <option value="sn4">CSI Formato 04 — 00185922330082J0</option>
           <option value="sn5">GSI Formato 05 — 102205022B210008</option>
@@ -54,26 +66,44 @@
         <span class="chevron" aria-hidden="true"></span>
       </div>
 
-      <label for="serialNumber" class="sn-label">Número de série (SN)</label>
-      <div class="input-wrap">
-        <textarea id="serialNumber" spellcheck="false" autocomplete="off" placeholder="Digite ou cole o número de série"
-          rows="4"></textarea>
+      <label for="serialNumber" class="sn-label">
+        Número de série (SN)
+      </label>
 
-        <button id="pasteBtn" class="paste-btn" type="button" title="Colar SN">
+      <div class="input-wrap">
+        <textarea
+          id="serialNumber"
+          spellcheck="false"
+          autocomplete="off"
+          placeholder="Digite ou cole o número de série"
+          rows="4"
+        ></textarea>
+
+        <button
+          id="pasteBtn"
+          class="paste-btn"
+          type="button"
+          title="Colar SN"
+        >
           COLAR
         </button>
       </div>
-      <p class="hint" id="formatHint">Exemplo: 00262425190075J087</p>
+
+      <p class="hint" id="formatHint">
+        Exemplo: 00262425190075J087
+      </p>
 
       <button id="searchBtn" class="primary-btn" type="button">
-        <span>Consultar data</span><span class="arrow">→</span>
+        <span>Consultar data</span>
+        <span class="arrow">→</span>
       </button>
 
       <div id="result" class="result" aria-live="polite">
         <div>
-          <!--<div class="result-label">RESULTADO DA CONSULTA</div>-->
           <div class="result-value">Aguardando número de série</div>
-          <div class="result-note">A data será exibida aqui após a implementação da lógica.</div>
+          <div class="result-note">
+            A data será exibida aqui após a consulta.
+          </div>
         </div>
       </div>
     </section>
@@ -94,17 +124,26 @@
         Ferramenta pessoal de apoio técnico • Iniciativa de melhoria de processos
       </div>
 
-      <a class="github-link" href="https://github.com/CaiqueTessaroto/Canadian-SN-Calculator-Extension" target="_blank" rel="noreferrer">
+      <a
+        class="github-link"
+        href="https://github.com/CaiqueTessaroto/Canadian-SN-Calculator-Extension"
+        target="_blank"
+        rel="noreferrer"
+      >
         <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.55.1.76-.24.76-.53v-2.08c-3.1.67-3.76-1.32-3.76-1.32-.5-1.28-1.23-1.62-1.23-1.62-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15 1 .1.27 2.01 2.66 1.43.1-.72.39-1.2.7-1.48-2.47-.28-5.07-1.24-5.07-5.51 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.05 1.14a10.6 10.6 0 0 1 5.55 0c2.12-1.44 3.05-1.14 3.05-1.14.61 1.54.23 2.68.11 2.96.72.78 1.15 1.78 1.15 3.01 0 4.28-2.6 5.22-5.08 5.5.4.35.75 1.03.75 2.08V22c0 .29.2.64.77.53A11.1 11.1 0 0 0 12 .9Z" />
+          <path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.55.1.76-.24.76-.53v-2.08c-3.1.67-3.76-1.32-3.76-1.32-.5-1.28-1.23-1.62-1.23-1.62-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15 1 .1.27 2.01 2.66 1.43.1-.72.39-1.2.7-1.48-2.47-.28-5.07-1.24-5.07-5.51 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.05 1.14a10.6 10.6 0 0 1 5.55 0c2.12-1.44 3.05-1.14 3.05-1.14.61 1.54.23 2.68.11 2.96.72.78 1.15 1.78.11 3.01 0 4.28-2.6 5.22-5.08 5.5.4.35.75 1.03.75 2.08V22c0 .29.2.64.77.53A11.1 11.1 0 0 0 12 .9Z" />
         </svg>
         GitHub do projeto <span>↗</span>
       </a>
 
-      <div class="footer-meta">© 2026 • Desenvolvido independentemente</div>
+      <div class="footer-meta">
+        © 2026 • Desenvolvido independentemente
+      </div>
     </footer>
   </main>
+
   <script src="decoders.js"></script>
+  <script src="theme.js"></script>
   <script src="popup.js"></script>
 </body>
 

@@ -1,0 +1,256 @@
+
+/* ========================================
+   CSI TOOLS - PÁGINA DE INSTRUÇÕES
+   ======================================== */
+
+/* Configuração geral */
+
+body {
+  width: 390px;
+  min-height: 100vh;
+}
+
+.guide-app {
+  padding-bottom: 24px;
+}
+
+/* Introdução */
+
+.guide-intro {
+  margin: 27px 0 18px;
+}
+
+.guide-intro h1 {
+  margin: 9px 0 7px;
+}
+
+.guide-intro p {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.55;
+  margin: 0;
+}
+
+/* Botões do cabeçalho */
+
+.guide-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.back-link {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: var(--surface);
+  color: var(--text);
+  text-decoration: none;
+  font-size: 21px;
+  line-height: 1;
+}
+
+.back-link:hover,
+.back-button:hover {
+  color: var(--red);
+  border-color: var(--red);
+}
+
+/* Cartões dos formatos */
+
+.guide-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 16px;
+  margin-bottom: 12px;
+  box-shadow: var(--shadow);
+}
+
+.guide-card-head {
+  margin-bottom: 12px;
+}
+
+.format-tag {
+  display: inline-block;
+  color: var(--red);
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+  margin-bottom: 6px;
+}
+
+.guide-card h2 {
+  margin: 0 0 5px;
+  font-size: 15px;
+  letter-spacing: -.2px;
+}
+
+.guide-card p {
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.55;
+  margin: 8px 0;
+}
+
+.guide-card p strong {
+  color: var(--text);
+}
+
+.sample {
+  margin: 0 !important;
+}
+
+.sample code {
+  color: var(--text);
+  font-size: 10px;
+  overflow-wrap: anywhere;
+}
+
+/* Número de série com data destacada */
+
+.serial {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 0;
+  padding: 12px 5px;
+  margin: 11px 0 9px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--surface-2);
+  color: var(--muted);
+  font: 700 11px/1.4 monospace;
+  letter-spacing: .15px;
+  white-space: nowrap;
+}
+
+.serial mark {
+  color: white;
+  background: var(--red);
+  border-radius: 4px;
+  padding: 4px 3px;
+}
+
+/* Identificação dos caracteres */
+
+.decode-line {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 5px;
+  flex-wrap: wrap;
+  font: 700 11px monospace;
+}
+
+.decode-line span {
+  color: var(--red);
+  font-size: 13px;
+}
+
+.decode-line small {
+  color: var(--muted);
+  font: 9px "DM Sans", Arial, sans-serif;
+  margin-right: 7px;
+}
+
+.guide-note {
+  border-top: 1px solid var(--line);
+  padding-top: 9px;
+  margin-top: 11px !important;
+}
+
+/* Tabela de conversão dos meses */
+
+.month-card h2 {
+  margin-top: 0;
+}
+
+.month-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+  margin-top: 12px;
+}
+
+.month-grid div {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px;
+  border-radius: 8px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+}
+
+.month-grid b {
+  min-width: 22px;
+  color: var(--red);
+  font-size: 12px;
+}
+
+.month-grid span {
+  color: var(--muted);
+  font-size: 9px;
+}
+
+/* Observações */
+
+.note-card ul {
+  margin: 10px 0 0;
+  padding-left: 17px;
+}
+
+.note-card li {
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.55;
+  margin: 7px 0;
+}
+
+.note-card li strong {
+  color: var(--text);
+}
+
+/* Botão voltar */
+
+.back-button {
+  display: block;
+  text-align: center;
+  padding: 12px;
+  margin: 16px 0;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  color: var(--text);
+  background: var(--surface);
+  text-decoration: none;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* Rodapé */
+
+.guide-footer {
+  text-align: center;
+}
+
+.guide-footer .footer-line {
+  margin-bottom: 13px;
+}
+
+/* Responsividade */
+
+@media (max-width: 350px) {
+  .app {
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+
+  .serial {
+    font-size: 9px;
+  }
+}

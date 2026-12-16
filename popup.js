@@ -119,27 +119,3 @@ document.getElementById("pasteBtn").addEventListener("click", async () => {
     );
   }
 });
-
-// Tema
-const themeToggle = document.getElementById("themeToggle");
-
-async function loadTheme() {
-  const saved = await chrome.storage.local.get("theme");
-  const theme = saved.theme || "light";
-
-  document.documentElement.dataset.theme = theme;
-}
-
-themeToggle.addEventListener("click", async () => {
-  const currentTheme = document.documentElement.dataset.theme;
-  const newTheme = currentTheme === "dark" ? "light" : "dark";
-
-  document.documentElement.dataset.theme = newTheme;
-
-  await chrome.storage.local.set({
-    theme: newTheme
-  });
-});
-
-// Inicialização
-loadTheme();
